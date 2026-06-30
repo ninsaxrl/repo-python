@@ -1,10 +1,21 @@
-"""Aplicación básica en Python."""
+"""Aplicación básica en Flask."""
+
+from flask import Flask
+
+app = Flask(__name__)
 
 
-def main():
-    """Muestra un mensaje en consola."""
-    print("Hola mundo desde Python")
+@app.route("/")
+def home():
+    """Retorna el mensaje principal."""
+    return "Hola mundo desde Python"
+
+
+@app.route("/health")
+def health():
+    """Retorna el estado de salud de la aplicación."""
+    return {"status": "ok", "message": "Python funcionando"}
 
 
 if __name__ == "__main__":
-    main()
+    app.run(host="0.0.0.0", port=5000)
